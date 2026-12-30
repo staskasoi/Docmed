@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ВБ-2 · 2-й этап: Конспекты, ЭКГ «для чайника» и задачи</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #dbe3ee;
+    --navy: #163056;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --ok-bdr: #86efac;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-bdr: #fcd34d;
+    --err: #b91c1c;
+    --err-bg: #fef2f2;
+    --err-bdr: #fca5a5;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+    padding-bottom: 52px;
+    font-size: 14.5px;
+  }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 13px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    box-shadow: 0 2px 10px rgba(15,23,42,.2);
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; }
+  .brand-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 11px; color: #bfdbfe; display: block; margin-top: 1px; }
+  .prog-chip {
+    background: rgba(255,255,255,.15);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.08);
+    color: #e2e8f0;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-btn.active { background: #fff; color: var(--navy); border-color: #fff; }
+
+  .wrap { max-width: 920px; margin: 12px auto 0; padding: 0 11px; }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 16px;
+    margin-bottom: 13px;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .card h2 { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .card h3 { font-size: 13.8px; font-weight: 800; color: var(--navy); margin: 11px 0 5px; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+  }
+  .b-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
+  .b-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
+  .b-green { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bdr); }
+  .b-amber { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-bdr); }
+  .b-red { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-bdr); }
+
+  .done-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--muted);
+    font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .done-btn.on { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bdr); }
+
+  .toc {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+  }
+  .toc a {
+    text-decoration: none; font-size: 12.2px; font-weight: 700;
+    color: var(--navy); background: #fff; border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+
+  .callout {
+    border-radius: 9px; padding: 9px 12px; font-size: 13.1px; margin: 8px 0;
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+  }
+  .c-ok { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+  .c-warn { border-color: var(--warn); background: var(--warn-bg); color: #78350f; }
+  .c-err { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+  .c-teal { border-color: var(--teal); background: var(--teal-soft); color: #134e4a; }
+  .c-purple { border-color: var(--purple); background: var(--purple-bg); color: #4c1d95; }
+
+  .tbl-wrap { overflow-x: auto; margin: 7px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: var(--navy); }
+  .z-green { background: #dcfce7; color: #14532d; font-weight: 700; }
+  .z-yellow { background: #fef9c3; color: #713f12; font-weight: 700; }
+  .z-red { background: #fee2e2; color: #7f1d1d; font-weight: 700; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  ul.tight, ol.tight { padding-left: 19px; margin: 5px 0; }
+  ul.tight li, ol.tight li { margin-bottom: 4px; font-size: 13.4px; }
+
+  /* Case box */
+  .case-box {
+    margin-top: 12px;
+    border: 1.5px solid #bfdbfe;
+    background: #f8fbff;
+    border-radius: 11px;
+    padding: 12px 13px;
+  }
+  .case-box.nephro { border-color: #99f6e4; background: #f6fefc; }
+  .case-title {
+    font-size: 13.6px; font-weight: 800; color: var(--navy);
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .case-text { font-size: 13.3px; margin-bottom: 8px; }
+  details.ans {
+    background: #fff;
+    border: 1px dashed #64748b;
+    border-radius: 9px;
+    padding: 8px 11px;
+    margin-top: 6px;
+  }
+  details.ans summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 13.2px;
+    list-style: none;
+  }
+  details.ans summary::-webkit-details-marker { display: none; }
+  details.ans[open] summary { margin-bottom: 8px; color: var(--navy); }
+  .ans-body { font-size: 13.1px; }
+  .ans-step { margin-bottom: 6px; }
+  .why-box {
+    margin-top: 8px;
+    background: #f5f3ff;
+    border-left: 3.5px solid var(--purple);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12.8px;
+    color: #3b0764;
+  }
+
+  /* ECG SVG */
+  .ecg-paper {
+    background: #fff5f5;
+    border: 1.5px solid #fda4af;
+    border-radius: 10px;
+    overflow-x: auto;
+    padding: 6px;
+    margin: 8px 0;
+  }
+  .ecg-paper svg { display: block; min-width: 560px; width: 100%; height: auto; }
+
+  /* Calc */
+  .calc-box {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px; margin: 8px 0;
+  }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 7px; }
+  .field { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 105px; }
+  .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .field input, .field select {
+    padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 13.5px; background: #fff; color: var(--text);
+  }
+  .btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 7px 12px; border-radius: 8px; font-size: 12.8px; font-weight: 700; cursor: pointer;
+  }
+  .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .tpl-pre {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px;
+    padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-top: 6px;
+  }
+  .red-flag {
+    border: 1px solid var(--err-bdr); background: var(--err-bg);
+    border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 13.2px;
+  }
+  .red-flag b { color: var(--err); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div>
+        <span class="brand-title">ВБ-2 · Финальный конспект на 2-й этап</span>
+        <span class="brand-sub">Протоколы МЗ РК + ESC 2023/2024 + KDIGO · ЭКГ «для чайника» · Диагнозы · Дозы · Типовые задачи</span>
+      </div>
+      <div class="prog-chip" id="progChip">Повторено: 0 / 16</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="ecg">📈 ЭКГ для чайника</button>
+      <button class="tab-btn" data-tab="cardio">❤️ Кардио (ОКС + АГ)</button>
+      <button class="tab-btn" data-tab="nephro">🫘 Нефро (все 6 тем)</button>
+      <button class="tab-btn" data-tab="last5">⚡ 5 минут до входа</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===================== TAB 1: ECG FOR DUMMIES ===================== -->
+  <section class="pane active" id="pane-ecg">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Алгоритм ЭКГ «для чайника»: 5 шагов за 40 секунд</h2>
+        <span class="badge b-red">Скорость 25 мм/с · 10 мм/мВ</span>
+      </div>
+      <div class="callout c-err" style="margin-top:0;">
+        <b>🔥 ГЛАВНОЕ ПРАВИЛО КОНСУЛЬТАНТА НА 2-Й ЭТАП:</b><br>
+        • Есть явный <b>подъём сегмента ST (STEMI)</b> → <b>строку про ЭОС НЕ ПИШИ!</b> (ток повреждения и зубцы Q/QS искажают ось, за неё могут снять балл).<br>
+        • Подъёма ST <b>нет</b> (депрессия ST, инверсия T, блокада, брадикардия) → <b>ЭОС пиши обязательно!</b>
+      </div>
+
+      <h3>Шаг 0. Клетки (база)</h3>
+      <ul class="tight">
+        <li><b>1 мелкая клетка (1 мм)</b> = <b>0,04 с</b> по горизонтали и <b>0,1 мВ</b> по вертикали.</li>
+        <li><b>1 большая клетка (5 мм)</b> = <b>0,20 с</b> по горизонтали и <b>0,5 мВ</b> по вертикали.</li>
+      </ul>
+
+      <div class="grid-2" style="margin-top:6px;">
+        <div>
+          <h3>Шаг 1. Ритм и ЧСС</h3>
+          <ul class="tight">
+            <li><b>Синусовый правильный:</b> перед каждым QRS во II есть одинаковый (+) зубец P, интервалы R–R равны.</li>
+            <li><b>ЧСС (правильный):</b> <b>300 / число больших клеток</b> между R–R (3 = 100 · 4 = 75 · 5 = 60 · 6 = 50; точнее: <b>1500 / мелкие</b>).</li>
+            <li><b>ЧСС (нерегулярный / редкий):</b> посчитай все комплексы R на длинной 10-сек. полосе внизу и <b>умножь на 6</b>!</li>
+            <li><b>Нет P + разные R–R:</b> фибрилляция предсердий (ФП).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Шаг 2. Интервалы (мелкие × 0,04 с)</h3>
+          <ul class="tight">
+            <li><b>PQ (PR):</b> норма <b>0,12–0,20 с</b> (3–5 мелких). &gt;0,20 = АВ-блокада I ст.; постепенно растёт и выпадает QRS = Мобитц I; ровный и выпадает = Мобитц II.</li>
+            <li><b>QRS:</b> норма <b>0,06–0,10 с</b> (1,5–2,5 мелких). <b>≥0,12 с</b> (≥3 мелких) = широкий (БЛНПГ, БПНПГ, ЖТ, гиперкалиемия).</li>
+            <li><b>QT:</b> от начала Q до конца T (норма ~0,35–0,44 с); <b>QTc = QT / √RR</b> (норма М ≤0,45 с, Ж ≤0,46–0,47 с).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Шаг 3. ЭОС «правилом двух пальцев» (ТОЛЬКО если НЕТ подъёма ST!)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Отведение I (куда больше QRS?)</th><th>Отведение aVF</th><th>Отведение II (уточнение)</th><th>Что писать в ЭОС</th></tr></thead>
+          <tbody>
+            <tr><td class="z-green"><b>Вверх (+)</b></td><td class="z-green"><b>Вверх (+)</b></td><td>Вверх (+)</td><td><b>Нормальная ЭОС</b></td></tr>
+            <tr><td class="z-yellow"><b>Вверх (+)</b></td><td class="z-red"><b>Вниз (−)</b></td><td><b>Вниз (−)</b> (S<sub>III</sub> &gt; S<sub>II</sub>)</td><td><b>Резкое отклонение ЭОС влево</b> (признаки БПВЛН)</td></tr>
+            <tr><td class="z-yellow"><b>Вверх (+)</b></td><td class="z-red"><b>Вниз (−)</b></td><td>Вверх (+)</td><td>Горизонтальная / умеренное отклонение влево</td></tr>
+            <tr><td class="z-red"><b>Вниз (−)</b></td><td class="z-green"><b>Вверх (+)</b></td><td>Любое</td><td><b>Отклонение ЭОС вправо</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Шаг 4. Как чайнику НЕ перепутать настоящий подъём ST с ловушкой (TP → точка J → ST)</h3>
+      <p class="muted">Главная ошибка — измерять ST от дна зубца S или принимать горбик двухфазного T за «арку ST». Смотри на схему:</p>
+      <div class="ecg-paper" id="ecgAnatomySvg"></div>
+      <ol class="tight">
+        <li><b>Проведи мысленно линию по сегменту TP</b> (ровный плоский отрезок от конца T до начала следующего P) — это истинный «ноль» (изолиния).</li>
+        <li><b>Найди точку J</b> — место, где вертикальная линия QRS резко изгибается и переходит в пологий сегмент ST (через 1 мелкую клетку после конца QRS).</li>
+        <li><b>Измерь высоту точки J от линии TP в миллиметрах (мелких клетках):</b>
+          <ul>
+            <li><b>Обычные отведения (I, II, III, aVL, aVF, V1, V4–V6):</b> порог STEMI <b>≥ 1 мм</b> (в ≥ 2 смежных отведениях).</li>
+            <li><b>V2–V3 (порог выше!):</b> мужчины ≥ 40 лет — <b>≥ 2 мм</b> · мужчины &lt; 40 лет — <b>≥ 2,5 мм</b> · женщины — <b>≥ 1,5 мм</b>.</li>
+            <li><b>Дополнительные (V3R–V4R, V7–V9):</b> достаточно <b>≥ 0,5 мм</b>!</li>
+          </ul>
+        </li>
+        <li><b>Проверь форму и «зеркало» (реципрокную депрессию):</b>
+          <ul>
+            <li><b>Настоящий STEMI:</b> куполообразный / косовосходящий или горизонтальный подъём строго в <b>одной анатомической стенке</b> + <b>зеркальная депрессия ST↓</b> в противоположных отведениях!</li>
+            <li><b>Депрессия ST (ишемия / NSTEMI):</b> <b>горизонтальная или косонисходящая</b> депрессия <b>≥ 0,5 мм</b> в ≥ 2 смежных отведениях (± симметричная инверсия T). <i>Косовосходящая депрессия при тахикардии — часто НЕ ишемия!</i></li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Шаг 5. Стенки, артерии и что ДОСНЯТЬ (выучить намертво!)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Отведения с ST↑</th><th>Стенка ЛЖ (пиши точно!)</th><th>Артерия</th><th>Зеркальный ST↓ / что ДОСНЯТЬ</th></tr></thead>
+          <tbody>
+            <tr><td><b>V1–V2</b></td><td>Перегородочная</td><td>ПМЖА (LAD)</td><td>—</td></tr>
+            <tr><td><b>V1–V4</b></td><td>Передне-перегородочная (передняя)</td><td>ПМЖА (LAD)</td><td>ST↓ в II, III, aVF</td></tr>
+            <tr><td><b>I, aVL, V5–V6</b></td><td>Боковая (I, aVL — высокая; V5–V6 — низкая)</td><td>Огибающая (LCx) / диаг.</td><td>ST↓ в II, III, aVF</td></tr>
+            <tr><td><b>II, III, aVF</b></td><td><b>Нижняя</b> <i>(НЕ «нижне-перегородочная»!)</i></td><td><b>ПКА</b> (чаще) / ОА</td><td>ST↓ в <b>I, aVL</b> · <b>ОБЯЗАТЕЛЬНО доснять V3R–V4R (ИМ ПЖ!)</b></td></tr>
+            <tr><td><b>ST↓ + высокий R в V1–V3</b></td><td><b>Истинно задняя</b> (часто скрыта!)</td><td>ОА / ПКА</td><td><b>ОБЯЗАТЕЛЬНО доснять V7–V9</b> (прямой ST↑ ≥ 0,5 мм!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>7 главных ЭКГ-сценариев: подъёмы, депрессии и ловушки</h2>
+        <span class="badge b-amber">С полным обоснованием</span>
+      </div>
+      <div id="ecgCardsBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Сопутствующие нарушения ритма/проводимости (добавляй 1 строкой к ОКС)</h2>
+        <span class="badge b-blue">Бонусный балл от профессора</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Что увидел на плёнке</th><th>Как узнать за 3 секунды</th><th>Что дописать в заключение</th></tr></thead>
+          <tbody>
+            <tr><td><b>Синусовая брадикардия</b></td><td>Есть P, R–R &gt; 5 больших клеток (ЧСС &lt; 60)</td><td><i>Сопутств.: синусовая брадикардия (ЧСС …/мин).</i> (Часто при нижнем ИМ!)</td></tr>
+            <tr><td><b>АВ-блокада I / II / III ст.</b></td><td>I: PQ &gt;0,20 · II М1: PQ растёт→выпал · II М2: PQ ровный→выпал · III: P и QRS врозь</td><td><i>Осложнение: АВ-блокада … степени.</i> (Окклюзия ПКА!)</td></tr>
+            <tr><td><b>Фибрилляция предсердий</b></td><td>Нет P, волны f, абсолютно разные R–R</td><td><i>Ритм: фибрилляция предсердий (тахи-/нормосистолия, ЧСС …).</i></td></tr>
+            <tr><td><b>БЛНПГ (WiLLiaM)</b></td><td>QRS ≥0,12 · V1: глубокий W (QS/rS) · V6: широкий M (R)</td><td><i>Впервые возникшая БЛНПГ при боли в груди — эквивалент ОКС/STEMI!</i></td></tr>
+            <tr><td><b>БПНПГ (MaRRoW)</b></td><td>QRS ≥0,12 · V1: M (rSR' ушки) · V6/I: широкий W (S)</td><td><i>Сопутств.: полная БПНПГ (при ОКС/ТЭЛА — маркер высокого риска).</i></td></tr>
+            <tr><td><b>Гиперкалиемия (Нефро!)</b></td><td>Высокие узкие заострённые «палатки» T, плоский P, широкий QRS</td><td><i>ЭКГ-признаки тяжёлой гиперкалиемии → срочно в/в глюконат кальция 10%!</i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== TAB 2: CARDIOLOGY ===================== -->
+  <section class="pane" id="pane-cardio">
+    <div class="toc">
+      <a href="#t_stemi">1. STEMI (ЧКВ vs ТЛТ)</a>
+      <a href="#t_nstemi">2. NSTEMI / НС + GRACE</a>
+      <a href="#t_htn">3. АГ + SCORE2 (резерв)</a>
+    </div>
+    <div id="cardioBox"></div>
+  </section>
+
+  <!-- ===================== TAB 3: NEPHROLOGY ===================== -->
+  <section class="pane" id="pane-nephro">
+    <div class="toc">
+      <a href="#n_norms">📊 Нормы + CKD-EPI</a>
+      <a href="#t_cpn">4. Хр. пиелонефрит</a>
+      <a href="#t_ns">5. Нефротический с-м</a>
+      <a href="#t_agn">6. Острый ГН</a>
+      <a href="#t_cgn">7. Хронический ГН</a>
+      <a href="#t_aki">8. ОПП (ОПН)</a>
+      <a href="#t_ckd">9. ХБП (ХПН)</a>
+    </div>
+
+    <div class="card" id="n_norms">
+      <div class="card-head">
+        <h2>Шпаргалка норм нефро-анализов + встроенный калькулятор CKD-EPI</h2>
+        <span class="badge b-teal">Все 6 тем + рубрика кафедры</span>
+      </div>
+      <div class="calc-box">
+        <div class="calc-row">
+          <div class="field"><label>Пол</label><select id="ckdSex"><option value="M">Мужской</option><option value="F">Женский</option></select></div>
+          <div class="field"><label>Возраст</label><input type="number" id="ckdAge" value="56" min="18" max="110"></div>
+          <div class="field"><label>Креатинин (мкмоль/л)</label><input type="number" id="ckdCr" value="890" min="20" max="2500"></div>
+          <div class="field"><label>А/К мочи (мг/г)</label><input type="number" id="ckdAcr" value="480" min="0" max="10000"></div>
+          <button class="btn btn-teal" id="ckdBtn">Посчитать</button>
+        </div>
+        <div id="ckdOut"></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Анализ / Проба</th><th>Норма</th><th>Как интерпретировать в задаче</th></tr></thead>
+          <tbody>
+            <tr><td><b>Креатинин / Мочевина</b></td><td>Cr М 62–106, Ж 44–88 · Моч 2,5–8,3</td><td>Рост = <b>азотемия</b> → считаем CKD-EPI! *(Пиши «креати<b>нин</b>», не «креатин»!)*</td></tr>
+            <tr><td><b>K⁺ / Ca / P / ПТГ</b></td><td>K⁺ 3,5–5,0 · Ca 2,15–2,55 · P 0,8–1,45 · ПТГ 15–65</td><td>↓Ca + ↑P + ↑ПТГ = <b>ХБП-МКН (вторичный гиперпаратиреоз)</b>. K⁺ &gt;6,5 = угроза асистолии!</td></tr>
+            <tr><td><b>Общ. белок / Альбумин</b></td><td>Белок 65–85 · Альбумин <b>35–50 г/л</b></td><td>Альбумин <b>&lt;30 г/л</b> (+ белок мочи &gt;3,5 г/сут) = НС. При <b>&lt;20–25 г/л</b> — риск тромбозов!</td></tr>
+            <tr><td><b>ОАМ (уд. вес, осадок)</b></td><td>Уд. вес <b>1012–1025</b>, белок &lt;0,033 г/л</td><td><b>1006–1011</b> = гипоизостенурия (ХП/ХБП); <b>&gt;1020</b> + пустой осадок = преренальное ОПП. <b>Л + лейк. цилиндры + бактерии ≥10⁵</b> = пиелонефрит. <b>Дисморфные ЭР + эритр. цилиндры</b> = ОГН/ХГН. <b>Восковидные</b> = тяжёлая ХБП.</td></tr>
+            <tr><td><b>Нечипоренко / Аддис</b></td><td>Нечип: Л ≤2000, ЭР ≤1000, Ц ≤20 (в 1 мл)<br>Аддис: Л ≤2×10⁶, ЭР ≤1×10⁶, Ц ≤2×10⁴/сут</td><td>Л &gt;&gt; ЭР → пиелонефрит; ЭР &gt;&gt; Л → гломерулонефрит.</td></tr>
+            <tr><td><b>Зимницкий / Реберг</b></td><td>Зимн: 1005–1025 (размах ≥7–10), день &gt; ночи<br>Реберг: 80–120 мл/мин</td><td>Низкий узкий размах (1006–1011) + никтурия = потеря концентрационной функции канальцев!</td></tr>
+            <tr><td><b>Иммунология (ОГН/СКВ)</b></td><td>АСЛО &lt;200 · C3, C4 норма</td><td>↑АСЛО + <b>↓C3</b> (C4 норма) = ОПСГН (норма за 6–8 нед!). ↓C3 и ↓C4 = СКВ / МПГН.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="nephroBox"></div>
+  </section>
+
+  <!-- ===================== TAB 4: 5 MINUTES BEFORE EXAM ===================== -->
+  <section class="pane" id="pane-last5">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>7 «дорогих» ошибок, за которые профессора сразу срезают баллы</h2>
+        <span class="badge b-red">Проверить перед отправкой!</span>
+      </div>
+      <div class="red-flag"><b>1. Писать ЭОС при подъёме ST.</b> Правило консультанта: при STEMI строку про ЭОС убирай. Без подъёма ST — пиши обязательно.</div>
+      <div class="red-flag"><b>2. Называть повышенный тропонин «ишемией».</b> Тропонин ↑ = <b>некроз (повреждение) миокарда</b>! Ишемия — это только депрессия ST / инверсия T при нормальном тропонине (НС).</div>
+      <div class="red-flag"><b>3. Забыть P2Y12 после стента или перепутать дозу клопидогрела.</b> После стента ОБЯЗАТЕЛЬНА <b>ДААТ на 12 мес</b> (аспирин + тикагрелор 90×2 / прасугрел 10 / клопидогрел 75) + пантопразол! Нагрузка клопидогрела: на ЧКВ <b>600 мг</b>, на ТЛТ <b>300 мг</b> (старше 75 лет — <b>75 мг</b>).</div>
+      <div class="red-flag"><b>4. Назначить иАПФ + БРА вместе.</b> <b>Категорически запрещено!</b> Только один из них — иначе ОПП и смертельная гиперкалиемия.</div>
+      <div class="red-flag"><b>5. Забыть отменить НПВС (диклофенак/ибупрофен) и метформин.</b> При любой нефро-задаче НПВС стоп! При СКФ <b>&lt; 30</b> (или за 48 ч до контрастной КАГ) метформин стоп!</div>
+      <div class="red-flag"><b>6. Отправить на гемодиализ на ХБП G4 (СКФ 15–29) без показаний.</b> Программный ГД по рубрике кафедры — при <b>СКФ &lt; 6 мл/мин</b>; экстренный ГД — только при <b>AEIOU</b> (ацидоз pH &lt;7,1 · K⁺ &gt;6,5 рефр. · интоксикация · отёк лёгких · уремический перикардит/энцефалопатия). На G4 — <b>готовить АВ-фистулу</b>!</div>
+      <div class="red-flag"><b>7. Написать стартовую дозу эналаприла 40 мг или перепутать степени АГ/А3.</b> Старт иАПФ — малые дозы (рамиприл 2,5 / периндоприл 4 / эналаприл 2,5–5×2). АД 160–179/100–109 = <b>2 ст.</b> (3 ст. с ≥180/110!). А/К &gt; 300 мг/г = <b>A3 (макроальбуминурия)</b>, не микро!</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Готовые каркасы ответа (чтобы печатать быстро и чётко)</h2>
+        <span class="badge b-green">Формат на 5/5</span>
+      </div>
+      <h3>1) Каркас ЭКГ</h3>
+      <div class="tpl-pre">
+        <b>Если ЕСТЬ подъём ST (STEMI):</b><br>
+        Ритм: синусовый, правильный (P перед QRS во II). ЧСС: …/мин. Интервалы: PQ …, QRS …, QT/QTc … <i>[ЭОС не пишем!]</i>.<br>
+        ST и зубцы: куполообразный подъём ST ≥ … мм в смежных отведениях … (стенка …, артерия …), реципрокная депрессия ST в … *(+ сопутствующая аритмия/блокада, если есть)*.<br>
+        Заключение: Острый STEMI … стенки ЛЖ. *(При нижнем — доснять V3R–V4R; при ST↓ в V1–V3 — V7–V9.)*<br><br>
+        <b>Если НЕТ подъёма ST:</b><br>
+        Ритм: … ЧСС: …/мин. <b>ЭОС:</b> … (по I и aVF). Интервалы: PQ …, QRS …, QT/QTc …<br>
+        Зубцы и ST: … (депрессия ST, инверсия T, QS и т. д.).<br>
+        Заключение: … (требует оценки вч-тропонина и сравнения со старой ЭКГ).
+      </div>
+
+      <h3>2) Каркас Кардио-задачи (ОКС)</h3>
+      <div class="tpl-pre">
+        <b>1. Диагноз:</b> Основное (STEMI + стенка / NSTEMI / НС) → Осложнения (Killip I–IV, при ОКСбпST — GRACE … баллов, группа риска) → Сопутствующие (АГ … ст., СД 2 типа, дислипидемия, ХБП …).<br>
+        <b>2. Анализы и ЭКГ:</b> Тропонин (некроз vs норма), ОАК (Hb/Тр — допуск к ДААТ), Cr/СКФ (контраст, дозы), K⁺, ЛПНП/АЛТ (статин), ЭКГ + доп. отведения.<br>
+        <b>3. Неотложка и реперфузия:</b> ABCDE → ЧКВ ≤120 мин vs ТЛТ &gt;120 мин (при NSTEMI ТЛТ запрещён; КАГ &lt;2 ч / &lt;24 ч по GRACE) → точные дозы ДААТ + антикоагулянт + морфин (2–4 мг в/в) + O₂ только при SpO₂ &lt;90% + что нельзя.<br>
+        <b>4. Выписка (препарат + доза + контроль + цель):</b> ДААТ 12 мес + пантопразол 40 мг (контроль Hb/Тр/кровот.) · Статин выс. инт. (ЛПНП &lt;1,4 и ↓≥50%, АЛТ/КФК) · ББ (ЧСС 55–60, АД, PQ) · иАПФ/БРА (АД 120–129/70–79, K⁺, Cr) · при СД2 + иSGLT2 (HbA1c &lt;7%) · отказ от курения, не отменять ДААТ!
+      </div>
+
+      <h3>3) Каркас Нефро-задачи</h3>
+      <div class="tpl-pre">
+        <b>1. Диагноз:</b> Основное (с классификацией/фазой/морфологией) → ХБП стадия G1–G5 (CKD-EPI = … мл/мин, только если ≥3 мес!) + A1–A3 ИЛИ ОПП KDIGO 1–3 → Осложнения (анемия, ХБП-МКН, гиперK⁺, АГ … ст.) → Сопутствующие.<br>
+        <b>2. Анализы:</b> ОАК → ОАМ (уд. вес, белок, осадок/цилиндры, пробы) → Биохимия (Cr + CKD-EPI, мочевина, K⁺, Ca/P/ПТГ, альбумин, липиды, АСЛО/C3) → УЗИ почек.<br>
+        <b>3. Лечение (отмена + препараты + дозы + контроль):</b> Отменить нефротоксины (НПВС, аминогликозиды; метформин при СКФ &lt;30) → этиотропное/патогенетическое → нефропротекция (ОДИН иАПФ/БРА + иSGLT2) → коррекция осложнений (анемия, ХБП-МКН, K⁺) → при ГД: СКФ &lt;6 / AEIOU.<br>
+        <b>4. Цели и рекомендации:</b> АД &lt;120–130/80 · ЛПНП &lt;1,4 (&lt;30) / &lt;1,8 (30–59) · Hb 100–115 г/л · K⁺ 3,5–5,0 · соль &lt;5 г (&lt;2–3 г при НС) · белок 0,6–0,8 г/кг · правило sick-day · вакцинация · наблюдение нефролога (на G4 — АВ-фистула).
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const ECG_CARDS = [{"id": "e_ant", "title": "1. Острый передне-перегородочный STEMI (V1–V4)", "badge": "ЭОС НЕ ПИСАТЬ! · ПМЖА", "bCls": "b-red", "leads": [{"name": "V2 (куполообразный ST↑ +3,5 мм + формируется Q)", "rr": 140, "beat": {"qAmp": -0.35, "rAmp": 0.45, "sAmp": -0.05, "st": 0.36, "stShape": "convex", "tAmp": 0.44}}, {"name": "V3 (ST↑ +3,2 мм)", "rr": 140, "beat": {"qAmp": -0.25, "rAmp": 0.72, "sAmp": -0.05, "st": 0.34, "stShape": "convex", "tAmp": 0.42}}, {"name": "III (зеркальная реципрокная депрессия ST↓ −1,5 мм)", "rr": 140, "beat": {"rAmp": 0.65, "sAmp": -0.2, "st": -0.18, "stShape": "flat", "tAmp": -0.2}}], "find": "В V1–V4 (смежные передние!) точка J взлетает выше синей линии TP на ≥2–2,5 мм, спинка ST выпуклая (как спинка дельфина). В нижних отведениях (II, III, aVF) — зеркальная депрессия ST↓.", "justify": "«Ритм синусовый, ЧСС ~85/мин, PQ 0,16 с, QRS 0,08 с. <i>[ЭОС не пишем!]</i> Куполообразный подъём сегмента ST в V1–V4 до 3–3,5 мм с реципрокной депрессией ST в III. Заключение: острый STEMI передне-перегородочной стенки ЛЖ (бассейн ПМЖА).»", "trap": "Большая зона некроза → высокий риск острой СН / кардиогенного шока (Killip III–IV) и ЖТ/ФЖ. Немедленно реперфузия (ЧКВ ≤120 мин или ТЛТ >120 мин), не ждать тропонина!"}, {"id": "e_inf", "title": "2. Острый нижний STEMI (II, III, aVF) + зеркало в I, aVL", "badge": "ЭОС НЕ ПИСАТЬ! · Снять V3R–V4R!", "bCls": "b-red", "leads": [{"name": "II (ST↑ +2,8 мм)", "rr": 175, "beat": {"qAmp": -0.18, "rAmp": 0.8, "sAmp": -0.05, "st": 0.28, "stShape": "convex", "tAmp": 0.38}}, {"name": "III (ST↑ +3,5 мм — в III выше, чем во II → ПКА!)", "rr": 175, "beat": {"qAmp": -0.24, "rAmp": 0.78, "sAmp": -0.04, "st": 0.34, "stShape": "convex", "tAmp": 0.42}}, {"name": "aVL (обязательное зеркало: ST↓ −2 мм!)", "rr": 175, "beat": {"rAmp": 0.52, "sAmp": -0.22, "st": -0.22, "stShape": "flat", "tAmp": -0.24}}], "find": "Подъём ST ≥1 мм одновременно в II, III и aVF. Всегда проверяй aVL — там почти всегда чёткая зеркальная депрессия ST↓ (она 100% доказывает STEMI, а не перикардит!). Часто ЧСС редкая (ПКА питает АВ-узел).", "justify": "«Ритм синусовый, ЧСС ~68/мин (или брадикардия), PQ 0,16 с, QRS 0,08 с. Стойкий куполообразный подъём ST в II, III, aVF до 3 мм, реципрокная депрессия ST в I, aVL. Заключение: острый STEMI нижней стенки ЛЖ. Рекомендовано доснять V3R–V4R для исключения ИМ ПЖ.»", "trap": "Никогда не пиши «нижне-перегородочная»! При ИМ ПЖ (подъём ST ≥0,5 мм в V3R–V4R) нитраты и диуретики ПРОТИВОПОКАЗАНЫ (обрушат преднагрузку ПЖ → коллапс)."}, {"id": "e_lat", "title": "3. Острый боковой STEMI (I, aVL, V5–V6)", "badge": "ЭОС НЕ ПИСАТЬ! · Огибающая артерия", "bCls": "b-red", "leads": [{"name": "I (ST↑ +2,2 мм)", "rr": 150, "beat": {"rAmp": 0.85, "sAmp": -0.1, "st": 0.24, "stShape": "convex", "tAmp": 0.34}}, {"name": "aVL (ST↑ +2,8 мм)", "rr": 150, "beat": {"rAmp": 0.72, "sAmp": -0.08, "st": 0.28, "stShape": "convex", "tAmp": 0.36}}, {"name": "V6 (ST↑ +2,2 мм)", "rr": 150, "beat": {"rAmp": 0.9, "sAmp": -0.1, "st": 0.24, "stShape": "convex", "tAmp": 0.34}}], "find": "Подъём ST ≥1 мм в левых отведениях: I + aVL (высокая боковая стенка) и/или V5–V6 (низкая боковая). Реципрокная депрессия ST↓ — в III и aVF.", "justify": "«Ритм синусовый, ЧСС ~80/мин, PQ 0,16 с, QRS 0,08 с. Подъём ST в I, aVL, V5–V6 до 2,5 мм, реципрокная депрессия в III, aVF. Заключение: острый STEMI боковой стенки ЛЖ.»", "trap": "Высокий боковой ИМ (только I и aVL) легко пропустить — в III будет глубокий ST↓, а в I/aVL подъём может быть всего 1–1,5 мм. Всегда проверяй aVL!"}, {"id": "e_post", "title": "4. Истинно задний ИМ (ST↓ + высокий R в V1–V2 → доснять V7–V9!)", "badge": "ЭКВИВАЛЕНТ STEMI! · Главный капкан", "bCls": "b-amber", "leads": [{"name": "V2 (зеркало: непривычно ВЫСОКИЙ R + горизонтальный ST↓ −2,5 мм!)", "rr": 155, "beat": {"rAmp": 0.92, "sAmp": -0.15, "st": -0.25, "stShape": "flat", "tAmp": 0.24}}, {"name": "V8 (дополнительное спинное: прямой ST↑ +1,5 мм!)", "rr": 155, "beat": {"qAmp": -0.18, "rAmp": 0.65, "sAmp": -0.05, "st": 0.18, "stShape": "convex", "tAmp": 0.26}}], "find": "В норме в V1–V2 зубец R маленький, а S глубокий. Если вдруг в V1–V2 (или V1–V3) появился <b>высокий зубец R (R &gt; S) + горизонтальная депрессия ST↓ + высокий T</b> — мысленно переверни лист вверх ногами: это зеркальное отражение заднего STEMI!", "justify": "«В V1–V2 высокий зубец R и горизонтальная депрессия ST до 2,5 мм → подозрение на острый задний ИМ. Сняты V7–V9: элевация ST ≥ 0,5 мм. Заключение: острый STEMI задней стенки ЛЖ.»", "trap": "Смертельная ошибка — принять за «простой NSTEMI» и отложить КАГ до завтра. Задний ИМ с ST↑ в V7–V9 лечат КАК STEMI — экстренное ЧКВ!"}, {"id": "e_nstemi", "title": "5. Депрессия ST и инверсия T (ишемия / NSTEMI / НС)", "badge": "ЭОС ПИСАТЬ! · Решает тропонин", "bCls": "b-blue", "leads": [{"name": "V4 (горизонтальная депрессия ST↓ −2 мм + инверсия T)", "rr": 130, "beat": {"rAmp": 0.95, "sAmp": -0.12, "st": -0.22, "stShape": "flat", "tAmp": -0.32}}, {"name": "V5 (горизонтальная депрессия ST↓ −2 мм + инверсия T)", "rr": 130, "beat": {"rAmp": 0.98, "sAmp": -0.1, "st": -0.22, "stShape": "flat", "tAmp": -0.3}}], "find": "Точка J и сегмент ST лежат <b>горизонтально или косонисходяще ниже синей линии TP ≥ 0,5–1 мм</b> в ≥2 смежных отведениях, часто с симметричным отрицательным T. Подъёма ST нигде нет (проверены V7–V9).", "justify": "«Ритм синусовый, ЧСС ~92/мин, ЭОС нормальная (или влево), PQ 0,16 с, QRS 0,08 с. Горизонтальная депрессия ST до 2 мм и отрицательные зубцы T в V4–V6. Заключение: субэндокардиальная ишемия передне-боковой области (ОКСбпST — дифференцировать NSTEMI и НС по вч-тропонину!).»", "trap": "Тропонин ↑ = <b>NSTEMI</b> (некроз). Тропонин в норме (0/1 ч) = <b>нестабильная стенокардия</b>. Системный тромболизис при ОКСбпST <b>строго запрещён</b>!"}, {"id": "e_peri", "title": "6. ЛОВУШКА №1: Острый перикардит (НЕ STEMI!)", "badge": "Вогнутый ST↑ «улыбка» + PR↓", "bCls": "b-amber", "leads": [{"name": "II (вогнутый ST↑ «улыбка» + сегмент PR опущен ниже TP!)", "rr": 130, "beat": {"prDep": -0.1, "rAmp": 0.88, "sAmp": -0.14, "st": 0.22, "stShape": "concave", "tAmp": 0.34}}, {"name": "aVL (тоже ST↑ — НЕТ зеркального ST↓!)", "rr": 130, "beat": {"prDep": -0.07, "rAmp": 0.65, "sAmp": -0.1, "st": 0.16, "stShape": "concave", "tAmp": 0.26}}, {"name": "V5 (тоже вогнутый ST↑ + PR↓)", "rr": 130, "beat": {"prDep": -0.08, "rAmp": 1.0, "sAmp": -0.1, "st": 0.22, "stShape": "concave", "tAmp": 0.34}}], "find": "3 отличия от STEMI: <b>1)</b> ST↑ <b>диффузный</b> сразу во всех стенках (и II, и aVL, и V5 — не одна артерия!); <b>2)</b> форма ST <b>вогнутая</b> («улыбка»), а не выпуклый купол; <b>3)</b> опущен сегмент <b>PR↓</b> и <b>нет зеркальной депрессии ST↓</b> (кроме aVR/V1).", "justify": "«Диффузная вогнутая элевация ST во всех отведениях без реципрокной депрессии и депрессия PR → ЭКГ-признаки острого перикардита.»", "trap": "Если перепутать со STEMI и дать тромболитик или гепарин — разовьётся гемоперикард и смертельная тампонада! Лечение: НПВС + колхицин."}, {"id": "e_lvh", "title": "7. ЛОВУШКА №2: ГЛЖ-перегрузка (strain) и двухфазный T", "badge": "ЭОС ПИСАТЬ! · Не спутай с ОКС", "bCls": "b-amber", "leads": [{"name": "V1 (глубокий S ~20 мм)", "rr": 158, "beat": {"rAmp": 0.18, "sAmp": -0.95, "st": 0.04, "tAmp": 0.16}}, {"name": "V5 (высокий R ~22 мм + косонисходящий ST↓ и асимметр. T−)", "rr": 158, "beat": {"rAmp": 1.05, "sAmp": -0.05, "st": -0.16, "stShape": "downslope", "tAmp": -0.32}}, {"name": "II (ST на нуле TP + двухфазный +/− T — НЕ подъём ST!)", "rr": 158, "beat": {"rAmp": 0.72, "sAmp": -0.45, "st": 0.0, "biphasicT": true}}], "find": "Считай вольтаж: <b>S(V1) + R(V5 или V6) &gt; 35 мм</b> (индекс Соколова–Лайона) → в V5–V6 вторичный косонисходящий ST↓ и асимметричный T−. В отведении II точка J чётко на нуле TP, а горбик правее — это двухфазный T (именно так ты ошибся на реальной плёнке!).", "justify": "«Ритм синусовый, ЭОС влево, признаки ГЛЖ (Соколов–Лайон &gt;35 мм) с вторичными изменениями реполяризации (strain) в V5–V6. Подъёма ST нет — при клинике боли сравнить со старой ЭКГ и оценить вч-тропонин.»", "trap": "Давняя АГ + отрицательный тропонин = хроническая ГЛЖ-перегрузка, а не острый NSTEMI."}];
+const CARDIO_TOPICS = [{"id": "t_stemi", "title": "Тема 1. ОКС с подъёмом ST (STEMI) — ЧКВ vs ТЛТ", "badge": "Главный упор 2-го этапа · МЗ РК + ESC 2023", "bCls": "b-red", "body": "\n      <h3>1. Шаблон диагноза</h3>\n      <div class=\"callout\" style=\"margin-top:0;\"><b>Основное:</b> Острый ИМ с подъёмом ST (STEMI) <b>[стенка: передняя / нижняя / боковая / задняя]</b>.<br><b>Осложнения:</b> ОСН <b>Killip [I–IV]</b> <i>(I — норма · II — хрипы &lt;50%/S3 · III — отёк лёгких · IV — шок)</i> + аритмии/блокады.<br><b>Сопутствующие:</b> АГ … ст., СД 2 типа, дислипидемия, ХБП …</div>\n\n      <h3>2. Анализы (что и зачем писать)</h3>\n      <ul class=\"tight\">\n        <li><b>вч-Тропонин I/T:</b> повышение + динамика = <b>некроз миокарда</b> (но реперфузию при STEMI <b>НЕ ждём</b>!).</li>\n        <li><b>ОАК (Hb, тромбоциты):</b> оценка риска кровотечения (допуск к ДААТ и антикоагуляции).</li>\n        <li><b>Креатинин + СКФ:</b> безопасность контраста при КАГ, коррекция доз антикоагулянтов, пауза метформина на 48 ч.</li>\n        <li><b>ЛПНП + АЛТ/АСТ + K⁺ + глюкоза:</b> исход для статинов и блокаторов РААС.</li>\n      </ul>\n\n      <h3>3. Неотложка и выбор реперфузии (Правило 120 минут!)</h3>\n      <ul class=\"tight\">\n        <li><b>ABCDE + ЭКГ ≤ 10 мин</b> (+ V3R–V4R при нижнем ИМ; V7–V9 при ST↓ в V1–V3).</li>\n        <li><b>Кислород:</b> ТОЛЬКО при <b>SpO₂ &lt; 90%</b> (цель 92–96%). <b>Морфин:</b> <b>2–4 мг в/в</b> медленно при сильной боли.</li>\n        <li><b>Запреты в острой фазе:</b> нитраты нельзя при САД &lt; 90, <b>ИМ ПЖ</b>, приёме силденафила; острый в/в β-блокатор нельзя при ЧСС &lt; 60, САД &lt; 100, Killip ≥ II; НПВС запрещены (риск разрыва миокарда!).</li>\n      </ul>\n      <div class=\"tbl-wrap\"><table>\n        <thead><tr><th>Препарат</th><th>Первичное ЧКВ (доставка ≤ 120 мин)</th><th>Фибринолиз / ТЛТ (доставка &gt; 120 мин)</th><th>Контроль</th></tr></thead>\n        <tbody>\n          <tr><td><b>Аспирин</b></td><td><b>150–300 мг</b> разжевать</td><td><b>150–300 мг</b> разжевать</td><td>Кровотечения</td></tr>\n          <tr><td><b>P2Y12</b></td><td><b>Тикагрелор 180 мг</b> (или прасугрел 60 мг; если клопидогрел — <b>600 мг!</b>)</td><td><b>Клопидогрел 300 мг</b> (если <b>&gt; 75 лет — 75 мг</b>! Тикагрелор сразу с ТЛТ не дают!)</td><td>Кровотечения, Hb, тромбоциты</td></tr>\n          <tr><td><b>Антикоагулянт</b></td><td><b>НФГ 70–100 ЕД/кг</b> в/в болюс (~5000–7000 ЕД)</td><td><b>Эноксапарин</b> (лучше): 30 мг в/в + 1 мг/кг п/к q12ч (<b>≥75 лет: без болюса</b>, 0,75 мг/кг!) <b>или НФГ</b> 60 ЕД/кг → 12 ЕД/кг/ч</td><td>АЧТВ (НФГ), СКФ, Hb</td></tr>\n          <tr><td><b>Тромболитик</b></td><td>Не нужен → <b>стентирование</b></td><td><b>Тенектеплаза 30–50 мг</b> в/в болюс по весу (<b>≥75 лет — ½ дозы!</b>) или <b>Алтеплаза</b> (15 мг + 0,75 мг/кг 30 мин + 0,5 мг/кг 60 мин, ≤100 мг)</td><td><b>ЭКГ через 60–90 мин!</b> (ST ↓ &lt;50% → спасительное ЧКВ; если ок → КАГ 2–24 ч)</td></tr>\n        </tbody>\n      </table></div>\n      <p class=\"muted\"><b>Абсолютные противопоказания к ТЛТ:</b> геморр. инсульт когда-либо · ишем. инсульт ≤6 мес · опухоль/травма/операция ЦНС · активное кровотечение (ЖКТ ≤1 мес) · подозрение на расслоение аорты.</p>\n\n      <h3>4. Выписка после стентирования (ABCD + ИПП + контроль + цели)</h3>\n      <ul class=\"tight\">\n        <li><b>ДААТ на 12 мес:</b> аспирин <b>75–100 мг/сут</b> + тикагрелор <b>90 мг × 2</b> (или клопидогрел 75 мг) + <b>пантопразол 40 мг/сут</b>. <i>Контроль:</i> кровотечения, ОАК (Hb, Тр).</li>\n        <li><b>Статин выс. инт.:</b> <b>аторвастатин 40–80 мг</b> или <b>розувастатин 20–40 мг</b> (при недостижении + <b>эзетимиб 10 мг</b>). <i>Контроль:</i> липиды через 4–6 нед (<b>цель ЛПНП &lt; 1,4 ммоль/л и ↓ ≥ 50%</b>), АЛТ/АСТ, КФК.</li>\n        <li><b>β-блокатор:</b> <b>бисопролол 2,5–10 мг/сут</b> (старт с 1,25–2,5 после стабилизации). <i>Контроль:</i> <b>ЧСС 55–60/мин</b>, АД, PQ.</li>\n        <li><b>иАПФ (или БРА):</b> <b>рамиприл 2,5–10 мг</b> или <b>периндоприл 4–8 мг</b> (старт с малых доз!). <i>Контроль:</i> <b>АД 120–129/70–79</b>, K⁺, Cr/СКФ.</li>\n      </ul>\n    ", "cases": [{"title": "Задача 1А (STEMI → первичное ЧКВ)", "text": "Мужчина 58 лет, курит, АГ 8 лет. Жгучая боль за грудиной 1 ч, пот. АД 115/70, ЧСС 56/мин, SpO₂ 95%, хрипов нет. ЭКГ: ST↑ 3 мм в II, III, aVF; ST↓ 1,5 мм в I, aVL. До ЧКВ-центра <b>35 мин</b>. Тропонин I 380 нг/л, Hb 146, Тр 240, Cr 94 (CKD-EPI 81), ЛПНП 4,1, K⁺ 4,2.", "ans": [["1. Диагноз", "Острый STEMI нижней стенки ЛЖ. ОСН Killip I, синусовая брадикардия. Сопутств.: АГ (в анамнезе), дислипидемия."], ["2. ЭКГ и анализы", "Нижний STEMI (II, III, aVF + зеркало I, aVL) → <b>доснять V3R–V4R</b> (исключить ИМ ПЖ!). Тропонин ↑ = <b>некроз миокарда</b>. Hb/Тр норма (ДААТ безопасна), СКФ 81 (контраст можно), ЛПНП 4,1 (дислипидемия)."], ["3. Неотложка", "ABCDE → доставка 35 мин ≤ 120 мин → <b>первичное ЧКВ + стент</b>. Нагрузка: <b>аспирин 150–300 мг</b> + <b>тикагрелор 180 мг</b> (или клопидогрел 600 мг) + <b>НФГ 70–100 ЕД/кг</b> в/в + морфин 2–4 мг при боли. <b>Нельзя:</b> O₂ (SpO₂ 95%), нитраты до исключения ИМ ПЖ, в/в ББ (ЧСС 56)."], ["4. Выписка и цели", "Аспирин 100 мг + тикагрелор 90 мг × 2 (12 мес) + пантопразол 40 мг (контроль Hb/кровот.); аторвастатин 80 мг / розувастатин 40 мг (<b>ЛПНП &lt; 1,4 и ↓ ≥ 50%</b>, АЛТ/КФК); периндоприл 4 мг (<b>АД 120–129/70–79</b>, K⁺/Cr); бисопролол 2,5 мг после роста ЧСС (<b>ЧСС 55–60</b>, PQ). Отказ от курения, не бросать ДААТ!"]], "why": "Доставка 35 мин ≤ 120 мин → первичное ЧКВ открывает артерию надёжнее ТЛТ и без риска кровоизлияний. При нижнем ИМ (окклюзия ПКА) часто страдает ПЖ и АВ-узел, поэтому до V3R–V4R нитраты не даём, а ЧСС 56 запрещает в/в β-блокатор."}, {"title": "Задача 1Б (STEMI → ТЛТ при доставке > 120 мин!)", "text": "Мужчина 77 лет в райбольнице. Боль за грудиной 2 ч, АД 135/80, ЧСС 86/мин, SpO₂ 96%, хрипов нет. ЭКГ: ST↑ 4 мм в V1–V4. Инсультов/кровотечений не было. До ЧКВ ехать <b>3 часа</b>. Вес 75 кг.", "ans": [["1. Диагноз", "Острый STEMI передне-перегородочной стенки ЛЖ. ОСН Killip I."], ["2. Обоснование тактики", "Ожидаемая доставка 180 мин &gt; 120 мин, от боли 2 ч (&lt;12 ч), противопоказаний нет → <b>немедленный фибринолиз (ТЛТ) ≤ 10 мин</b> с последующим переводом в ЧКВ-центр (фармакоинвазивная стратегия)."], ["3. Точные дозы (возраст > 75 лет!)", "<b>Аспирин 150–300 мг</b> + <b>клопидогрел 75 мг</b> (без нагрузки 300 мг, т. к. &gt;75 лет!) + <b>тенектеплаза ½ дозы</b> (~22,5 мг в/в болюс вместо 45 мг из-за возраста ≥75 лет!) + <b>эноксапарин 0,75 мг/кг п/к</b> каждые 12 ч (БЕЗ в/в болюса 30 мг из-за возраста ≥75 лет!)."], ["4. Контроль после ТЛТ", "ЭКГ через <b>60–90 мин</b>: снижение ST &lt; 50% → немедленное <b>спасительное ЧКВ</b>; снижение ≥ 50% → плановая КАГ через <b>2–24 ч</b>. Контроль кровотечений, АД, неврологии. Далее схема выписки ABCD."]], "why": "После 75 лет при фибринолизе резко растёт риск внутричерепного кровоизлияния, поэтому протокол ESC/РК снижает дозы сразу трёх препаратов: половину дозы тенектеплазы, клопидогрел 75 мг без нагрузки и эноксапарин без в/в болюса по 0,75 мг/кг!"}]}, {"id": "t_nstemi", "title": "Тема 2. ОКС без подъёма ST (NSTEMI и НС) + GRACE", "badge": "ТЛТ СТРОГО ЗАПРЕЩЁН! · МЗ РК + ESC 2023", "bCls": "b-amber", "body": "\n      <h3>1. Главное отличие</h3>\n      <ul class=\"tight\">\n        <li><b>NSTEMI:</b> клиника ОКС + ЭКГ (ST↓ / T− / норма) + <b>тропонин ↑ с динамикой (0/1 ч)</b> = некроз миокарда.</li>\n        <li><b>Нестабильная стенокардия (НС):</b> та же клиника/ЭКГ, но <b>тропонин в норме</b> (нет некроза).</li>\n      </ul>\n\n      <h3>2. Шкала GRACE и сроки КАГ (встроенный калькулятор на сайте!)</h3>\n      <div class=\"tbl-wrap\"><table>\n        <thead><tr><th>Риск</th><th>Критерии</th><th>Срок КАГ / ЧКВ</th></tr></thead>\n        <tbody>\n          <tr><td class=\"z-red\"><b>Очень высокий</b></td><td>Шок, рефрактерная боль, ЖТ/ФЖ, ОСН, мех. осложнения, преходящий ST↑ <i>(независимо от GRACE!)</i></td><td><b>&lt; 2 часов</b> (немедленная)</td></tr>\n          <tr><td class=\"z-yellow\"><b>Высокий</b></td><td><b>GRACE &gt; 140</b>, подтверждённый NSTEMI (тропонин ↑), динамика ST–T</td><td><b>&lt; 24 часов</b> (ранняя)</td></tr>\n          <tr><td class=\"z-green\"><b>Промежут. / низкий</b></td><td>GRACE ≤ 140 без критериев высокого риска</td><td>Селективная / неинвазивная</td></tr>\n        </tbody>\n      </table></div>\n\n      <h3>3. Лечение в стационаре + выписка</h3>\n      <ul class=\"tight\">\n        <li><b>Антитромботика:</b> аспирин 150–300 мг + P2Y12 (тикагрелор 180 / клопидогрел 300–600; при язве обязательно <b>пантопразол 40 мг/сут</b>!) + антикоагулянт (<b>фондапаринукс 2,5 мг п/к 1 р/д</b> — лучший профиль кровотечений при NSTEMI, или <b>эноксапарин 1 мг/кг п/к</b> / <b>НФГ</b> на ЧКВ). <b>ТЛТ ЗАПРЕЩЁН!</b></li>\n        <li><b>Симптоматика и база:</b> бисопролол (если нет шока/бради, контроль ЧСС 55–60), высокоинтенсивный статин (ЛПНП &lt; 1,4 и ↓ ≥ 50%), иАПФ/БРА (АД 120–129/70–79, контроль K⁺ и Cr).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 2 (NSTEMI + высокий GRACE + язва + ХБП 3Б)", "text": "Женщина 66 лет, АГ 12 лет, язва желудка в анамнезе. Боль за грудиной в покое 30 мин. АД 146/86, ЧСС 102/мин, SpO₂ 96%, хрипов нет. ЭКГ: депрессия ST 2 мм в V4–V6, I, aVL (ЭОС влево). Тропонин I: 70 → 290 нг/л. Cr 120 (CKD-EPI 43,1), Hb 128, Тр 250, ЛПНП 3,8. <b>GRACE = 148 баллов.</b>", "ans": [["1. Диагноз", "ОКС без подъёма ST: острый NSTEMI, ОСН Killip I, высокий риск (GRACE 148). Сопутств.: АГ 1–2 ст., дислипидемия, снижение СКФ (43,1 — уточнить длительность на предмет ХБП 3Б), ЯБЖ в анамнезе."], ["2. ЭКГ и анализы", "Горизонтальный ST↓ в V4–V6, I, aVL = субэндокардиальная ишемия; подъёма ST нет (ЭОС указана!). Рост тропонина 70→290 = <b>некроз миокарда (NSTEMI, не НС)</b>. СКФ 43,1 → осторожность с контрастом (гидратация!), Hb/Тр норма."], ["3. Стационар и срок КАГ", "<b>ТЛТ противопоказан!</b> GRACE 148 (&gt;140) + NSTEMI → <b>ранняя КАГ &lt; 24 часов</b>. Терапия: аспирин 150–300 мг + P2Y12 (тикагрелор 180 или клопидогрел 300–600 с учётом язвы) + <b>пантопразол 40 мг/сут</b> + антикоагулянт (<b>фондапаринукс 2,5 мг п/к</b> или НФГ на ЧКВ) + бисопролол 2,5–5 мг + аторвастатин 40–80 мг."], ["4. Выписка и цели", "ДААТ 12 мес + пантопразол 40 мг (контроль Hb, кровотечений ЖКТ); аторвастатин 40–80 мг (<b>ЛПНП &lt; 1,4 и ↓ ≥ 50%</b>, АЛТ/КФК); бисопролол (<b>ЧСС 55–60</b>, АД, PQ); рамиприл 2,5–5 мг (<b>АД 120–129/70–79</b>, K⁺ и Cr через 2 нед)."]], "why": "При NSTEMI тромб не полностью перекрывает сосуд и богат тромбоцитами — тромболитик его не растворяет, а только вызывает кровотечения. Язва в анамнезе требует обязательной гастропротекции пантопразолом (не омепразолом, если выбран клопидогрел!), а GRACE &gt;140 задаёт окно КАГ &lt;24 часов."}]}, {"id": "t_htn", "title": "Тема 3 (Резерв). Артериальная гипертензия + SCORE2 (ESC 2024)", "badge": "Если попадётся кейс как на скрине!", "bCls": "b-blue", "body": "\n      <div class=\"grid-2\">\n        <div>\n          <h3>Степени АГ (РК) и цели (ESC 2024)</h3>\n          <ul class=\"tight\">\n            <li><b>Порог диагноза:</b> офисное <b>≥ 140/90</b> (СМАД 24ч ≥130/80, ДМАД ≥135/85).</li>\n            <li><b>Степени:</b> <b>1 ст.</b> 140–159/90–99 · <b>2 ст.</b> 160–179/100–109 · <b>3 ст.</b> ≥180/110.</li>\n            <li><b>Цель АД:</b> <b>120–129 / 70–79 мм рт. ст.</b> (при переносимости).</li>\n            <li><b>1-я линия:</b> двойная фикс. комбинация — <b>иАПФ или БРА + БКК (амлодипин) или тиазид/индапамид</b>. <b>иАПФ + БРА ЗАПРЕТ!</b></li>\n            <li><b>Резистентная АГ:</b> АД ≥140/90 на 3 препаратах (вкл. диуретик) в макс. дозах → 4-й препарат <b>спиронолактон 25–50 мг</b> (если СКФ &gt;30 и K⁺ &lt;4,5).</li>\n          </ul>\n        </div>\n        <div>\n          <h3>SCORE2 / SCORE2-OP (Казахстан = очень высокий регион)</h3>\n          <div class=\"tbl-wrap\"><table>\n            <thead><tr><th>Возраст</th><th class=\"z-green\">Зелёная</th><th class=\"z-yellow\">Жёлтая (выс.)</th><th class=\"z-red\">Красная (оч. выс.)</th></tr></thead>\n            <tbody>\n              <tr><td>&lt; 50 лет</td><td class=\"z-green\">&lt; 2,5%</td><td class=\"z-yellow\">2,5–&lt;7,5%</td><td class=\"z-red\">≥ 7,5%</td></tr>\n              <tr><td>50–69 лет</td><td class=\"z-green\">&lt; 5%</td><td class=\"z-yellow\">5–&lt;10%</td><td class=\"z-red\">≥ 10%</td></tr>\n              <tr><td>≥ 70 лет</td><td class=\"z-green\">&lt; 7,5%</td><td class=\"z-yellow\">7,5–&lt;15%</td><td class=\"z-red\">≥ 15%</td></tr>\n            </tbody>\n          </table></div>\n          <p class=\"muted\"><b>Цели ЛПНП:</b> очень высокий <b>&lt; 1,4</b> · высокий <b>&lt; 1,8</b> (оба и ↓ ≥ 50%!) · умеренный &lt; 2,6 · низкий &lt; 3,0.</p>\n        </div>\n      </div>\n    ", "cases": [{"title": "Задача 3 (Резерв: АГ 2 ст. + высокий риск SCORE2)", "text": "Мужчина 54 лет, курит. Жалобы на головные боли. АД на приёме 166/98, дома 162/94. ЧСС 78/мин. ОХС 6,6, ЛПВП 1,0, ЛПНП 4,4, не-ЛПВП 5,6, Cr 92 (CKD-EPI 85), А/К 18 мг/г, ЭКГ без ГЛЖ. <b>SCORE2 KZ = 14% (красная зона).</b>", "ans": [["1. Диагноз", "Артериальная гипертензия 2 степени, неконтролируемая, очень высокий СС-риск (SCORE2 = 14%). Дислипидемия."], ["2. Анализы", "ПОМ не выявлено (А/К 18 &lt; 30, СКФ 85, ЭКГ без ГЛЖ). Выраженная дислипидемия (ЛПНП 4,4). SCORE2 14% в 54 года (порог ≥10%) = очень высокий риск."], ["3. Лечение (дозы + контроль)", "Фикс. двойная комбинация: <b>периндоприл 4–8 мг + амлодипин 5–10 мг</b> 1 р/д утром (контроль АД, K⁺, Cr через 2–4 нед) + <b>розувастатин 20 мг</b> или <b>аторвастатин 40 мг</b> (контроль ЛПНП через 4–6 нед, АЛТ/КФК)."], ["4. Цели и рекомендации", "<b>АД 120–129/70–79 мм рт. ст.</b> · <b>ХС-ЛПНП &lt; 1,4 ммоль/л и ↓ ≥ 50%</b>. Отказ от курения, соль &lt; 5 г/сут, аэробная нагрузка ≥ 150 мин/нед, дневник ДМАД."]], "why": "Двойная фиксированная комбинация сразу снижает АД быстрее и повышает приверженность. У мужчин 50–69 лет SCORE2 ≥10% попадает в красную зону (очень высокий риск) → обязателен высокоинтенсивный статин с целью ЛПНП &lt;1,4 ммоль/л."}]}];
+const NEPHRO_TOPICS = [{"id": "t_cpn", "title": "Тема 4. Хронический пиелонефрит (обострение)", "badge": "ИМВП · Протокол МЗ РК", "bCls": "b-teal", "body": "\n      <ul class=\"tight\">\n        <li><b>Классификация:</b> <b>первичный</b> (нет обструкции) vs <b>вторичный</b> (камни/МКБ, ДГПЖ, рефлюкс, беременность, СД); <b>фаза:</b> активного воспаления / латентная / ремиссия.</li>\n        <li><b>Ключевые анализы:</b> ОАК — лейкоцитоз, сдвиг влево, СОЭ/СРБ ↑; ОАМ — <b>лейкоцитурия (Л &gt;&gt; ЭР), лейкоцитарные цилиндры, бактериурия ≥ 10⁵ КОЕ/мл</b> (чаще <i>E. coli</i>), <b>ранняя гипоизостенурия (1006–1011) и никтурия</b> по Зимницкому; УЗИ — асимметрия почек, деформация/расширение ЧЛС, камень.</li>\n        <li><b>Лечение:</b> <b>посев мочи ДО старта АБТ!</b> При обструкции — <b>срочно уролог (стент/нефростома)</b>! Эмпирическая АБТ 7–14 дн: <b>цефтриаксон 1–2 г/сут в/в</b> или <b>левофлоксацин 500 мг / ципрофлоксацин 500 мг × 2</b> (с коррекцией на СКФ; беременным — <b>амоксиклав / цефалоспорины</b>!).</li>\n        <li><b>Контроль эффективности АБТ (из силлабуса!):</b> <b>ранние</b> (48–72 ч: ↓t°/болей/дизурии), <b>поздние</b> (7–14 дн: норма ОАК/ОАМ и посев −), <b>окончательные</b> (нет рецидивов 3–12 мес).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 4 (Вторичный обструктивный хр. пиелонефрит)", "text": "Женщина 38 лет, МКБ 4 года. 3 дня t° 38,5 °C с ознобом, ноющая боль в пояснице справа, рези при мочеиспускании. ОАК: Л 14,6×10⁹, СОЭ 36. ОАМ: уд. вес 1010, белок 0,3 г/л, Л 50–60, лейкоцит. цилиндры, бактерии +++. Cr 96 (CKD-EPI 67). УЗИ: камень 7 мм в лоханке справа, расширение ЧЛС.", "ans": [["1. Диагноз", "Вторичный (обструктивный, на фоне МКБ) хронический пиелонефрит, фаза активного воспаления. СКФ 67 мл/мин (CKD-EPI)."], ["2. Анализы и УЗИ", "ОАК — активное бактериальное воспаление. ОАМ — пиурия, лейкоцитарные цилиндры (доказывают почечный уровень, а не цистит!), бактериурия, гипостенурия 1010 (страдают канальцы). УЗИ — обструкция камнем справа."], ["3. Лечение и контроль", "<b>Посев мочи до АБТ</b> → <b>срочная консультация уролога</b> (восстановление оттока мочи!) + <b>цефтриаксон 2 г/сут в/в</b> (или левофлоксацин 500 мг/сут) 10–14 дн с коррекцией по посеву + инфузионная дезинтоксикация + спазмолитики (дротаверин)."], ["4. Критерии эффективности и рекомендации", "Контроль: 48–72 ч (t°/боли), 7–14 дн (ОАК/ОАМ/стерильный посев), 3–12 мес (нет рецидивов). Питьевой режим ~2 л/сут (после снятия обструкции), лечение МКБ, не переохлаждаться."]], "why": "При обструкции ЧЛС антибиотик плохо проникает в застойную мочу — без урологического дренирования развивается апостематозный пиелонефрит и уросепсис. Посев берут ДО первой дозы АБТ, чтобы не получить ложноотрицательный результат."}]}, {"id": "t_ns", "title": "Тема 5. Нефротический синдром (НС)", "badge": "Тетрада + риск тромбозов · KDIGO / РК", "bCls": "b-teal", "body": "\n      <ul class=\"tight\">\n        <li><b>Тетрада НС:</b> 1) протеинурия <b>&gt; 3,5 г/сут</b> (главный критерий!), 2) гипоальбуминемия <b>&lt; 30 г/л</b> (общ. белок &lt;60), 3) выраженные рыхлые отёки до <b>анасарки</b>, 4) <b>гиперлипидемия</b> (холестерин ↑↑) + липидурия.</li>\n        <li><b>Диагностика:</b> исключить вторичные причины (СД, СКВ, HBV/HCV, ВИЧ, миелома, амилоидоз, рак) + у взрослых <b>биопсия почки</b> для выбора иммуносупрессии!</li>\n        <li><b>Лечение:</b> бессолевая диета (<b>&lt; 2–3 г соли/сут</b>), <b>петлевые диуретики</b> (фуросемид 40–80 мг / торасемид 10–20 мг, снижать вес плавно <b>−0,5–1 кг/сут</b>, чтобы не вызвать гиповолемическое ОПП!), <b>иАПФ/БРА</b> (антипротеинурия, контроль K⁺/Cr), <b>статин</b> (аторвастатин 20–40 мг), <b>профилактическая антикоагуляция при альбумине &lt; 20–25 г/л</b> (НМГ/варфарин — потеря антитромбина III!). После биопсии — ГКС/иммуносупрессия (+ пантопразол и Ca/вит. D).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 5 (Первичный нефротический синдром, альбумин 18 г/л)", "text": "Мужчина 32 лет. За 3 недели наросли массивные отёки лица, ног и асцит (+9 кг), моча пенится. АД 124/78. ОАМ: белок <b>6,8 г/сут</b>, ЭР 1–2, гиалиновые цилиндры. Биохимия: общ. белок 45, <b>альбумин 18 г/л</b>, холестерин 10,4, Cr 86 (CKD-EPI 106), K⁺ 4,1, глюкоза 5,0.", "ans": [["1. Диагноз", "Нефротический синдром (первичный?, требует морфологической верификации), сохранная функция почек (CKD-EPI 106 мл/мин)."], ["2. Анализы и дообследование", "Полная тетрада НС (белок 6,8 &gt; 3,5, альбумин 18 &lt; 30, анасарка, холестерин 10,4) без гематурии и АГ. Скрининг вторичных причин (АНА, HBV/HCV/ВИЧ, онко) + <b>биопсия почки</b>."], ["3. Лечение (дозы + контроль)", "Соль &lt; 2–3 г/сут · <b>торасемид 10–20 мг</b> (или фуросемид 40 мг, контроль веса <b>−0,5–1 кг/сут</b>, ОЦК, K⁺) · <b>рамиприл 2,5–5 мг</b> (снижение белка, контроль АД/K⁺/Cr) · <b>аторвастатин 20–40 мг</b> (липиды/АЛТ) · <b>эноксапарин профилактически / антикоагулянт</b> (альбумин 18 &lt; 20 г/л!). После биопсии — ГКС/ИСТ."], ["4. Рекомендации", "Ежедневный контроль веса и диуреза, вакцинация (пневмококк/грипп — потеря IgG с мочой!), срочно к врачу при боли в пояснице или одышке (тромбоз почечных вен / ТЭЛА!)."]], "why": "При альбумине &lt; 20 г/л с мочой массово теряется антитромбин III → гиперкоагуляция и риск тромбоза почечных вен/ТЭЛА (поэтому обязательны антикоагулянты). Слишком быстрый диурез опасен нефротическим кризом и преренальным ОПП."}]}, {"id": "t_agn", "title": "Тема 6. Острый гломерулонефрит (ОПСГН)", "badge": "Нефритический с-м · C3 ↓ · 6–8 нед", "bCls": "b-teal", "body": "\n      <ul class=\"tight\">\n        <li><b>Связь и латентность:</b> через <b>1–3 недели после ангины</b> (3–6 нед после пиодермии) — БГСА группы A.</li>\n        <li><b>Триада (нефритический синдром):</b> <b>отёки</b> лица по утрам (<i>facies nephritica</i>), <b>АГ</b> (задержка Na/воды), <b>гематурия</b> («мясные помои», дисморфные ЭР, <b>эритроцитарные цилиндры</b>) + протеинурия обычно &lt; 3,5 г/сут.</li>\n        <li><b>Иммунология:</b> <b>АСЛО ↑</b>, анти-ДНКаза B ↑, <b>↓ C3-комплемент</b> (C4 норма!).</li>\n        <li><b>Лечение:</b> постельный режим, ограничение соли (&lt; 2 г) и воды (по диурезу), <b>пенициллин / амоксициллин 500 мг × 3 (10 дн)</b>, <b>фуросемид 40 мг</b> (убрать перегрузку Na/водой и АГ) + при нужде <b>амлодипин 5–10 мг</b>. <b>ГКС рутинно НЕ нужны</b> (только при полулуниях / БПГН!).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 6 (Острый постстрептококковый ГН)", "text": "Парень 18 лет. Через 2 недели после ангины появились отёки век, головная боль, моча цвета «мясных помоев». АД 160/96. ОАМ: белок 1,6 г/л, ЭР 60–80 (дисморфные), эритроцитарные цилиндры. Cr 126 (CKD-EPI 73), альбумин 37, <b>АСЛО 760, C3 ↓↓</b> (C4 норма).", "ans": [["1. Диагноз", "Острый постстрептококковый гломерулонефрит (нефритический синдром), циклическое течение, преходящее снижение функции почек. <i>(ХБП НЕ ставим — нет 3 месяцев!)</i>"], ["2. Анализы", "Дисморфные ЭР и эритроцитарные цилиндры доказывают клубочковую гематурию. Латентный период 2 нед + АСЛО ↑ + ↓ C3 (норма C4) подтверждают ОПСГН (при IgA-нефропатии C3 норма и латентность 1–3 дня). Альбумин 37 — НС нет."], ["3. Лечение (дозы + контроль)", "<b>Амоксициллин 500 мг × 3 р/д 10 дн</b> (эрадикация БГСА) + <b>фуросемид 40 мг/сут</b> + <b>амлодипин 5 мг</b> (контроль АД &lt;130/80, диуреза, веса, Cr, K⁺). <b>ГКС не назначать!</b>"], ["4. Наблюдение (важно!)", "Повторный контроль <b>C3 через 6–8 недель</b> (должен нормализоваться; если остаётся ↓ &gt;8–12 нед → показана <b>биопсия почки</b> для исключения МПГН/СКВ!). Ограничение соли, контроль ОАМ 1 год."]], "why": "АГ и отёки при ОГН вызваны задержкой Na⁺ и воды в воспалённых клубочках (гиперволемия), поэтому основа симптоматического лечения — петлевой диуретик и бессолевая диета. У большинства молодых ОПСГН самокупируется без гормонов."}]}, {"id": "t_cgn", "title": "Тема 7. Хронический гломерулонефрит (ХГН)", "badge": "Клиника + 6 морфологий · Биопсия!", "bCls": "b-teal", "body": "\n      <ul class=\"tight\">\n        <li><b>Критерий хронизации:</b> стойкие изменения в моче ≥ <b>3 месяцев</b>. <b>Золотой стандарт диагностики — биопсия почки!</b></li>\n        <li><b>Клинические формы:</b> латентная (самая частая), гематурическая, гипертоническая, нефротическая, смешанная.</li>\n        <li><b>6 морфологических вариантов (СРОП!):</b> <b>БМИ</b> (дети, ответ на ГКС) · <b>ФСГС</b> (стероидорезистентный НС → циклоспорин/такролимус) · <b>Мембранозная</b> (взрослые, анти-PLA2R, риск тромбозов) · <b>Мезангиопролиферативный / IgA (Берже)</b> (№1 в мире, синфарингитная гематурия через 1–3 дня ОРВИ, C3 норма) · <b>МПГН</b> (↓C3 и ↓C4, гепатит C) · <b>БПГН (полулуния)</b> (стремительный рост Cr → пульс метилпреднизолона 500–1000 мг × 3 дн + циклофосфамид!).</li>\n        <li><b>База лечения:</b> нефропротекция (<b>иАПФ/БРА</b> макс. переносимо, <b>АД &lt; 120–130/80</b>, соль &lt; 5 г) + <b>иSGLT2 10 мг</b> + иммуносупрессия строго по морфологии биопсии (при ГКС обязательно пантопразол + Ca/вит. D).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 7 (ХГН, нефротическая/смешанная форма + ХБП 3А)", "text": "Мужчина 41 года. 2 года назад выявлена гематурия и белок после ОРВИ, не наблюдался. Сейчас АД 154/94, умеренные отёки ног. ОАМ: белок 2,4 г/сут, ЭР 25–30 (дисморфные), эритроцит. цилиндры. Cr 138 (CKD-EPI 56,8), альбумин 32, K⁺ 4,5, ЛПНП 3,7, C3 норма.", "ans": [["1. Диагноз", "Хронический гломерулонефрит (вероятнее IgA-нефропатия — требуется биопсия!), смешанная (гипертонически-гематурическая) форма. <b>ХБП 3А стадии (СКФ 56,8 мл/мин), A3.</b> АГ 1 ст., дислипидемия."], ["2. Анализы и план", "Стойкая клубочковая гематурия и протеинурия 2 года (&gt;3 мес) + снижение СКФ 56,8 = ХГН + ХБП 3А. Норма C3 характерна для IgA-нефропатии. План: УЗИ почек, иммунология (исключить СКВ/АНЦА/вирусы) + <b>биопсия почки</b>."], ["3. Лечение (дозы + контроль)", "<b>Рамиприл 5–10 мг/сут</b> или <b>лозартан 50–100 мг</b> (антипротеинурия + АД; контроль K⁺ и Cr через 2–4 нед) + <b>дапаглифлозин 10 мг/сут</b> (нефропротекция!) + <b>аторвастатин 20–40 мг</b> (цель ЛПНП &lt; 1,8 и ↓≥50%, АЛТ/КФК). Вопрос о ГКС (преднизолон) — после биопсии, если протеинурия останется &gt;1 г/сут на ОМТ."], ["4. Цели и рекомендации", "<b>АД &lt; 120–130/80</b>, снижение протеинурии &lt; 0,5–1 г/сут, соль &lt; 5 г/сут, белок 0,8 г/кг, санация очагов инфекции, запрет НПВС, наблюдение нефролога каждые 3–6 мес."]], "why": "При ХГН именно протеинурия и АГ быстрее всего ведут к нефросклерозу. иАПФ/БРА + иSGLT2 снижают внутриклубочковое давление (расширяя выносящую / сужая приносящую артериолу) и резко замедляют падение СКФ, а без биопсии вслепую токсичную иммуносупрессию не начинают."}]}, {"id": "t_aki", "title": "Тема 8. Острое повреждение почек (ОПП / ОПН)", "badge": "KDIGO 1–3 · Стоп DAMN! · AEIOU", "bCls": "b-red", "body": "\n      <div class=\"tbl-wrap\"><table>\n        <thead><tr><th>KDIGO (по худшему!)</th><th>Креатинин</th><th>Диурез</th></tr></thead>\n        <tbody>\n          <tr><td><b>1 стадия</b></td><td>×1,5–1,9 или +≥26,5 мкмоль/л за 48 ч</td><td>&lt;0,5 мл/кг/ч за 6–12 ч</td></tr>\n          <tr><td><b>2 стадия</b></td><td>×2,0–2,9 от базового</td><td>&lt;0,5 мл/кг/ч ≥12 ч</td></tr>\n          <tr><td class=\"z-red\"><b>3 стадия</b></td><td>×≥3,0 или <b>≥353,6 мкмоль/л</b> или ЗПТ</td><td>&lt;0,3 мл/кг/ч ≥24 ч или анурия ≥12 ч</td></tr>\n        </tbody>\n      </table></div>\n      <ul class=\"tight\">\n        <li><b>Типы ОПП:</b> <b>преренальное</b> (обезвоживание, шок, НПВС+иАПФ: уд. вес <b>&gt;1020</b>, скудный осадок, мочевина/Cr ↑↑) · <b>ренальное / ОТН</b> (токсины, ишемия: уд. вес <b>≤1010</b>, «грязно-бурые» зернистые цилиндры) · <b>постренальное</b> (камень/ДГПЖ: <b>гидронефроз на УЗИ!</b>) · <b>аренальное</b> (нет/удалена единств. почка).</li>\n        <li><b>4 периода:</b> начальный → олигоанурический (риск K⁺↑, отёка лёгких!) → полиурический (риск <b>K⁺↓</b> и обезвоживания!) → выздоровление.</li>\n        <li><b>Лечение:</b> <b>1) Стоп DAMN</b> (Diuretics, ACEi/ARBs, Metformin, NSAIDs)! <b>2)</b> При преренальном — инфузия кристаллоидов под контролем диуреза (<b>≥0,5 мл/кг/ч</b>) и лёгких; при постренальном — катетер/стент. <b>3) Экстренный ГД (AEIOU):</b> A — ацидоз pH &lt;7,1 · E — K⁺ &gt;6,5 рефр. · I — интоксикация · O — отёк лёгких · U — уремия (перикардит/энцефалопатия).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 8 (Преренальное ОПП KDIGO 2, «тройной удар»)", "text": "Мужчина 65 лет (вес 76 кг), АГ. 3 дня рвота и понос, пил мало; от боли в спине принимал <b>ибупрофен</b>. Постоянно пьёт лизиноприл и фуросемид. АД 94/60, ЧСС 110, мочи за 12 ч <b>220 мл</b> (&lt;0,5 мл/кг/ч). ОАМ: уд. вес <b>1027</b>, осадок скудный. Cr 2 нед назад <b>88</b> → сейчас <b>240 мкмоль/л</b> (×2,7), мочевина 22, K⁺ 5,5.", "ans": [["1. Диагноз", "Острое повреждение почек (ОПП) 2 стадии по KDIGO (рост Cr ×2,7 и диурез &lt;0,5 мл/кг/ч за 12 ч), преренального генеза (дегидратация + лекарственный «тройной удар»). <i>(ХБП НЕ ставим — рост Cr острый!)</i>"], ["2. Анализы", "Высокий уд. вес 1027 + скудный осадок + резкий рост мочевины доказывают сохранность канальцев (преренальное ОПП, ещё не ОТН). K⁺ 5,5 = умеренная гиперкалиемия. УЗИ почек — исключить обструкцию."], ["3. Лечение (шаги + контроль)", "<b>Срочно отменить DAMN:</b> ибупрофен, лизиноприл, фуросемид! В/в <b>кристаллоиды (0,9% NaCl / Рингер)</b> дробно под контролем АД, лёгких, <b>диуреза (цель ≥ 0,5 мл/кг/ч)</b>, Cr, K⁺ и КЩР ежедневно. Исключить контраст и аминогликозиды. При росте K⁺ &gt;6,5 или появлении AEIOU → ГД."], ["4. Рекомендации", "Обучить правилу <b>sick-day</b>: при рвоте/поносе/лихорадке временно ставить на паузу иАПФ/БРА, диуретики и метформин; никогда не пить НПВС без врача. После нормализации Cr — вернуть базовую терапию АГ."]], "why": "«Тройной удар» (Triple Whammy): фуросемид + диарея роняют ОЦК, ибупрофен сужает приносящую артериолу клубочка, а лизиноприл расширяет выносящую → фильтрационное давление падает до нуля. Стадию ХБП по CKD-EPI на остром креатинине считать нельзя!"}]}, {"id": "t_ckd", "title": "Тема 9. Хроническая болезнь почек (ХБП / ХПН) + показания к ГД", "badge": "K/DOQI 2002 · ГД при СКФ < 6 мл/мин!", "bCls": "b-red", "body": "\n      <ul class=\"tight\">\n        <li><b>Критерий:</b> повреждение почек и/или СКФ &lt; 60 мл/мин длительностью <b>≥ 3 месяцев</b>.</li>\n        <li><b>Стадии K/DOQI 2002 (из силлабуса!):</b> <b>1 ст.</b> ≥90 · <b>2 ст.</b> 60–89 · <b>3А</b> 45–59 · <b>3В</b> 30–44 · <b>4 ст.</b> 15–29 · <b>5 ст.</b> <b>&lt; 15 мл/мин</b>. Альбуминурия: A1 &lt;30 · A2 30–300 · <b>A3 &gt;300 мг/г</b>.</li>\n        <li><b>Нефропротекция и лечение осложнений (НИКОГДА не смешивай иАПФ + БРА!):</b>\n          <ul>\n            <li><b>АД и белок:</b> <b>ОДИН</b> блокатор РААС (рамиприл 2,5–10 / лозартан 50–100; контроль K⁺ и Cr через 2–4 нед, рост Cr ≤30% допустим) + <b>амлодипин 5–10 мг</b> + при СКФ &lt;30 <b>петлевой диуретик</b> (торасемид 5–10 / фуросемид 20–40) + <b>иSGLT2 10 мг</b> (старт при СКФ ≥20). Цель АД: <b>&lt; 120–130/80</b>.</li>\n            <li><b>Отмены:</b> НПВС — всегда стоп! <b>Метформин:</b> 30–44 макс. 1000 мг/сут, <b>&lt; 30 — полная отмена!</b> Спиронолактон при ХБП/K⁺↑ — стоп!</li>\n            <li><b>Липиды:</b> <b>аторвастатин 20–40 мг</b> (цель ЛПНП &lt;1,4 при СКФ &lt;30; &lt;1,8 при 30–59).</li>\n            <li><b>Анемия:</b> проверить ферритин/TSAT → препараты железа + <b>эритропоэтин</b> (цель <b>Hb 100–115 г/л</b>, не &gt;120!).</li>\n            <li><b>ХБП-МКН (↓Ca, ↑P, ↑ПТГ):</b> диета с ограничением фосфора + <b>фосфатбиндер</b> (карбонат Ca / севеламер) + <b>альфакальцидол / кальцитриол</b> (контроль Ca, P, ПТГ).</li>\n            <li><b>Гиперкалиемия &gt; 6,5 или с ЭКГ:</b> <b>1)</b> глюконат кальция 10% 10–20 мл в/в медленно → <b>2)</b> инсулин кор. 10 ЕД + глюкоза 40% 50–100 мл → <b>3)</b> фуросемид / <b>экстренный ГД</b>.</li>\n          </ul>\n        </li>\n        <li><b>Действия на G4:</b> нефролог, вакцинация от гепатита B, <b>подготовка АВ-фистулы</b>! <b>Программный ГД (рубрика кафедры): СКФ &lt; 6 мл/мин</b> (+ экстренный ГД по AEIOU).</li>\n      </ul>\n    ", "cases": [{"title": "Задача 9 (ХБП 5 ст., СКФ 5,5 + гиперкалиемия 6,8 + уремия)", "text": "Мужчина 56 лет, ХГН 15 лет. Жалобы: тошнота, рвота, кожный зуд, слабость, носовые кровотечения. АД 174/100, шум трения перикарда. ЭКГ: высокие узкие заострённые T, широкий QRS 0,13 с. ОАК: Hb 80 (нормохром.). ОАМ: уд. вес 1007, белок 1,4 г/л, восковидные цилиндры. Биохимия: <b>Cr 890 мкмоль/л</b>, мочевина 35, <b>K⁺ 6,8</b>, Ca 1,85, P 2,3, ПТГ ↑↑. УЗИ: почки сморщены.", "ans": [["1. Диагноз и СКФ", "ХГН в исходе — <b>ХБП 5 стадии (G5, CKD-EPI 2021 = 5,5 мл/мин; 2009 = 5,1 мл/мин)</b>. Уремический синдром (уремический перикардит). Тяжёлая гиперкалиемия (6,8). Нефрогенная анемия тяж. ст. ХБП-МКН (вторичный гиперпаратиреоз). АГ 2 ст."], ["2. Анализы и ЭКГ", "Уд. вес 1007 + восковидные цилиндры + сморщенные почки = терминальный нефросклероз. Hb 80 нормохромная = дефицит ЭПО. ↓Ca/↑P/↑ПТГ = дефицит кальцитриола. Заострённые T + широкий QRS при K⁺ 6,8 = жизнеугрожающая кардиотоксичность!"], ["3. Срочная тактика (3 шага!)", "<b>1)</b> Сразу <b>в/в глюконат кальция 10% 10–20 мл</b> медленно под ЭКГ-монитором (защита миокарда!) → <b>2)</b> <b>инсулин 10 ЕД + глюкоза 40% 50–100 мл в/в</b> (загнать K⁺ в клетки) → <b>3)</b> <b>ЭКСТРЕННЫЙ ГЕМОДИАЛИЗ</b> (есть сразу 3 показания: СКФ 5,5 &lt; 6, K⁺ 6,8 и уремический перикардит!). Отменить иАПФ/БРА, АМКР, НПВС!"], ["4. Дальнейшее ведение", "Перевод на <b>программный гемодиализ</b> (формирование АВ-фистулы), коррекция анемии (Fe + ЭПО, цель <b>Hb 100–115 г/л</b>), фосфатбиндеры + альфакальцидол (контроль Ca/P/ПТГ), контроль АД (амлодипин, цель &lt;130/80), диета с ограничением калия, фосфора, соли."]], "why": "При K⁺ 6,8 с изменениями ЭКГ нельзя ждать, пока развернут диализ — сердце может остановиться за минуты! Кальций стабилизирует мембрану миокарда за 1–3 мин (не снижая сам K⁺), инсулин+глюкоза прячут калий в клетки на время, а окончательно спасает только гемодиализ (который здесь показан и по СКФ 5,5 &lt; 6, и по AEIOU: E + U)."}]}];
+
+const SKEY = 'vb2_stage2_cram_v1';
+let doneMap = {};
+try { const r = localStorage.getItem(SKEY); if (r) doneMap = JSON.parse(r) || {}; } catch(e) {}
+const TOTAL_TRACK = ECG_CARDS.length + CARDIO_TOPICS.length + NEPHRO_TOPICS.length;
+
+function saveDone() {
+  try { localStorage.setItem(SKEY, JSON.stringify(doneMap)); } catch(e) {}
+  const n = Object.values(doneMap).filter(Boolean).length;
+  document.getElementById('progChip').textContent = `Повторено: ${n} / ${TOTAL_TRACK}`;
+}
+window.toggleDone = function(id, btn) {
+  doneMap[id] = !doneMap[id];
+  btn.classList.toggle('on', !!doneMap[id]);
+  btn.textContent = doneMap[id] ? '✓ Повторил' : 'Отметить';
+  saveDone();
+};
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+});
+
+// ==================== ANATOMY DIAGRAM (TP baseline vs J-point vs ST↑ vs Biphasic T) ====================
+function renderAnatomySvg() {
+  const uid = 'anat';
+  const baseY = 92;
+  document.getElementById('ecgAnatomySvg').innerHTML = `
+  <svg viewBox="0 0 700 155" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="sm_${uid}" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M 8 0 L 0 0 0 8" fill="none" stroke="#fecdd3" stroke-width="0.6"/></pattern>
+      <pattern id="lg_${uid}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#sm_${uid})"/><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#fda4af" stroke-width="1.1"/></pattern>
+    </defs>
+    <rect width="700" height="155" fill="url(#lg_${uid})"/>
+    <!-- TP dashed reference line -->
+    <line x1="12" y1="${baseY}" x2="340" y2="${baseY}" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <line x1="365" y1="${baseY}" x2="688" y2="${baseY}" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+    <!-- LEFT: TRUE STEMI (convex ST elevation at J-point!) -->
+    <text x="16" y="18" font-size="12" font-weight="800" fill="#b91c1c">1. НАСТОЯЩИЙ STEMI (подъём прямо в точке J)</text>
+    <path d="M 16,92 L 62,92 L 72,82 L 82,92 L 96,92 L 102,102 L 114,34 L 126,64 L 146,56 L 172,58 L 200,92 L 330,92" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Highlight J point -->
+    <circle cx="126" cy="64" r="4.5" fill="#dc2626"/>
+    <line x1="126" y1="64" x2="126" y2="92" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="133" y="49" font-size="10.5" font-weight="800" fill="#dc2626">Точка J (+3,5 мм)</text>
+    <text x="208" y="83" font-size="10.5" font-weight="700" fill="#1d4ed8">Изолиния TP (ноль)</text>
+    <text x="18" y="142" font-size="10.5" fill="#0f172a">Сразу после QRS линия НЕ падает на ноль — сразу идёт высоко куполом!</text>
+
+    <!-- Divider -->
+    <line x1="352" y1="6" x2="352" y2="149" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+    <!-- RIGHT: TRAP (Biphasic T — ST is FLAT on baseline!) -->
+    <text x="366" y="18" font-size="12" font-weight="800" fill="#0f766e">2. ЛОВУШКА: Двухфазный T (подъёма ST НЕТ!)</text>
+    <path d="M 366,92 L 408,92 L 418,83 L 428,92 L 444,92 L 452,54 L 460,126 L 468,92 L 494,92 L 512,78 L 528,116 L 544,92 L 680,92" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="468" cy="92" r="4.5" fill="#15803d"/>
+    <text x="472" y="114" font-size="10.5" font-weight="800" fill="#15803d">Точка J = 0 мм!</text>
+    <circle cx="512" cy="78" r="3.5" fill="#b45309"/>
+    <text x="516" y="72" font-size="10.5" font-weight="800" fill="#b45309">Горбик T (+/−), не ST!</text>
+    <text x="368" y="142" font-size="10.5" fill="#0f172a">QRS вернулся чётко на ноль TP → сегмент ST ровный → подъёма ST нет.</text>
+  </svg>`;
+}
+renderAnatomySvg();
+
+// ==================== MULTI-LEAD ECG RENDERER ====================
+function buildBeatPath(opts, x0, baseY) {
+  const pts = [];
+  const p = (t, mv) => pts.push([x0 + t * 200, baseY - mv * 80]);
+  const pr = opts.pr !== undefined ? opts.pr : 0.16;
+  const qrsW = opts.qrsW || 0.08;
+  const pAmp = opts.pAmp !== undefined ? opts.pAmp : 0.13;
+  const prDep = opts.prDep || 0;
+  const qAmp = opts.qAmp || 0;
+  const rAmp = opts.rAmp !== undefined ? opts.rAmp : 0.90;
+  const sAmp = opts.sAmp || -0.20;
+  const st = opts.st || 0;
+  const stShape = opts.stShape || 'flat';
+  const tAmp = opts.tAmp !== undefined ? opts.tAmp : 0.26;
+  const biphasicT = !!opts.biphasicT;
+
+  p(0, 0);
+  if (pAmp !== 0) {
+    p(0.02, 0); p(0.05, pAmp); p(0.085, prDep);
+  }
+  const qStart = pAmp !== 0 ? pr : 0.02;
+  p(qStart, prDep);
+  if (qAmp < 0) p(qStart + 0.018, qAmp);
+  p(qStart + qrsW * 0.44, rAmp);
+  p(qStart + qrsW * 0.80, sAmp);
+  const jX = qStart + qrsW + 0.012;
+  p(jX, st);
+
+  if (stShape === 'convex') {
+    p(jX + 0.045, st * 1.22);
+    p(jX + 0.095, st * 1.08);
+  } else if (stShape === 'concave') {
+    p(jX + 0.045, st * 0.82);
+    p(jX + 0.095, st * 1.0);
+  } else if (stShape === 'downslope') {
+    p(jX + 0.045, st * 1.05);
+    p(jX + 0.095, st * 1.38);
+  } else {
+    p(jX + 0.095, st);
+  }
+
+  const tStart = jX + 0.10;
+  if (biphasicT) {
+    p(tStart + 0.04, 0.24);
+    p(tStart + 0.085, -0.32);
+    p(tStart + 0.145, 0);
+  } else {
+    p(tStart + 0.05, tAmp * 0.88);
+    p(tStart + 0.085, tAmp);
+    p(tStart + 0.13, tAmp * 0.5);
+    p(tStart + 0.175, 0);
+  }
+  return pts;
+}
+
+function renderLeadSvg(lead, width, height) {
+  const baseY = height * 0.56;
+  const uid = 'l' + Math.random().toString(36).slice(2, 7);
+  const rr = lead.rr || 156;
+  let x = 24, allPts = [];
+  while (x < width - 75) {
+    allPts = allPts.concat(buildBeatPath(lead.beat || {}, x, baseY));
+    x += rr;
+  }
+  if (allPts.length) allPts.push([width - 8, baseY]);
+  const pathD = allPts.map((pt, i) => `${i===0?'M':'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(' ');
+  return `<div style="margin-bottom:4px;">
+    <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="sm_${uid}" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M 8 0 L 0 0 0 8" fill="none" stroke="#fecdd3" stroke-width="0.6"/></pattern>
+        <pattern id="lg_${uid}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#sm_${uid})"/><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#fda4af" stroke-width="1.1"/></pattern>
+      </defs>
+      <rect width="${width}" height="${height}" fill="url(#lg_${uid})"/>
+      <line x1="22" y1="${baseY}" x2="${width-8}" y2="${baseY}" stroke="#2563eb" stroke-width="0.7" stroke-dasharray="4,4" opacity="0.55"/>
+      <text x="8" y="15" font-size="12" font-weight="800" fill="#163056" font-family="system-ui,sans-serif">${lead.name}</text>
+      <text x="${width-8}" y="14" font-size="9.5" text-anchor="end" fill="#9f1239">25 мм/с · 10 мм/мВ</text>
+      <path d="M 4,${baseY} L 8,${baseY} L 8,${baseY-40} L 18,${baseY-40} L 18,${baseY} L 22,${baseY}" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+      <path d="${pathD}" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg></div>`;
+}
+
+// Render ECG cards
+document.getElementById('ecgCardsBox').innerHTML = ECG_CARDS.map(e => {
+  const done = !!doneMap[e.id];
+  const h = e.leads.length >= 3 ? 104 : 118;
+  return `<div style="border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:12px;background:#fcfdff;">
+    <div class="card-head" style="margin-bottom:4px;">
+      <div>
+        <h3 style="margin:0;font-size:14.8px;">${e.title}</h3>
+        <span class="badge ${e.bCls}" style="margin-top:3px;">${e.badge}</span>
+      </div>
+      <button class="done-btn ${done?'on':''}" onclick="toggleDone('${e.id}', this)">${done?'✓ Повторил':'Отметить'}</button>
+    </div>
+    <div class="ecg-paper">${e.leads.map(l => renderLeadSvg(l, 680, h)).join('')}</div>
+    <ul class="tight">
+      <li><b>Как найти глазами:</b> ${e.find}</li>
+      <li><b>Как обосновать (что писать в бланк):</b> ${e.justify}</li>
+      <li><b>Тактика / капкан:</b> ${e.trap}</li>
+    </ul>
+  </div>`;
+}).join('');
+
+// Render Topic cards (Cardio & Nephro)
+function renderTopicList(list, targetId, isNephro) {
+  document.getElementById(targetId).innerHTML = list.map(t => {
+    const done = !!doneMap[t.id];
+    const casesHtml = t.cases.map(cs => `
+      <div class="case-box ${isNephro?'nephro':''}">
+        <div class="case-title"><span>🎯 ${cs.title}</span><span class="badge ${isNephro?'b-teal':'b-blue'}">Типовая задача</span></div>
+        <div class="case-text">${cs.text}</div>
+        <details class="ans">
+          <summary>▼ Показать эталонный ответ + причинно-следственную связь (Почему так?)</summary>
+          <div class="ans-body">
+            ${cs.ans.map(a => `<div class="ans-step"><b>${a[0]}:</b> ${a[1]}</div>`).join('')}
+            <div class="why-box"><b>🧠 Причинно-следственная связь (почему именно так):</b><br>${cs.why}</div>
+          </div>
+        </details>
+      </div>
+    `).join('');
+
+    return `<div class="card" id="${t.id}">
+      <div class="card-head">
+        <div>
+          <h2>${t.title}</h2>
+          <span class="badge ${t.bCls}" style="margin-top:3px;">${t.badge}</span>
+        </div>
+        <button class="done-btn ${done?'on':''}" onclick="toggleDone('${t.id}', this)">${done?'✓ Повторил':'Отметить'}</button>
+      </div>
+      ${t.body}
+      ${casesHtml}
+    </div>`;
+  }).join('');
+}
+
+renderTopicList(CARDIO_TOPICS, 'cardioBox', false);
+renderTopicList(NEPHRO_TOPICS, 'nephroBox', true);
+
+// Live CKD-EPI Calculator
+function calcCkd2021(cr, age, sex) {
+  const scr = cr / 88.4;
+  const k = sex === 'F' ? 0.7 : 0.9;
+  const a = sex === 'F' ? -0.241 : -0.302;
+  const m = sex === 'F' ? 1.012 : 1.0;
+  return 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(0.9938, age) * m;
+}
+function calcCkd2009(cr, age, sex) {
+  const scr = cr / 88.4;
+  const k = sex === 'F' ? 0.7 : 0.9;
+  const a = sex === 'F' ? -0.329 : -0.411;
+  const m = sex === 'F' ? 1.018 : 1.0;
+  return 141 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.209) * Math.pow(0.993, age) * m;
+}
+function runCkd() {
+  const sex = document.getElementById('ckdSex').value;
+  const age = parseFloat(document.getElementById('ckdAge').value) || 50;
+  const cr = parseFloat(document.getElementById('ckdCr').value) || 100;
+  const acr = parseFloat(document.getElementById('ckdAcr').value) || 0;
+  const g21 = calcCkd2021(cr, age, sex);
+  const g09 = calcCkd2009(cr, age, sex);
+  let st = '1 ст. (G1)', cls = 'c-ok', act = 'При наличии повреждения ≥3 мес — наблюдение.';
+  if (g21 < 15) {
+    st = '5 ст. (G5)'; cls = 'c-err';
+    act = g21 < 6 ? '🚨 СКФ < 6 мл/мин → программный ГЕМОДИАЛИЗ (критерий рубрики кафедры!) + проверь AEIOU!' : 'Терминальная ХБП — нефролог, ГД при симптомах уремии / AEIOU или СКФ < 6.';
+  } else if (g21 < 30) { st = '4 ст. (G4)'; cls = 'c-err'; act = 'Нефролог, отмена метформина и НПВС, подготовка АВ-фистулы к ЗПТ!'; }
+  else if (g21 < 45) { st = '3В ст. (G3b)'; cls = 'c-warn'; act = 'Метформин макс. 1000 мг/сут; иАПФ/БРА + иSGLT2; контроль Ca/P/ПТГ/Hb/K⁺.'; }
+  else if (g21 < 60) { st = '3А ст. (G3a)'; cls = 'c-warn'; act = 'Нефропротекция (иАПФ/БРА + иSGLT2), контроль АД и K⁺/Cr.'; }
+  else if (g21 < 90) { st = '2 ст. (G2)'; cls = 'c-ok'; act = 'Лёгкое снижение (ХБП только при повреждении ≥3 мес).'; }
+  const aStr = acr < 30 ? 'A1 (норма)' : (acr <= 300 ? 'A2 (микро, 30–300)' : 'A3 (макро / резко ↑, >300)');
+  document.getElementById('ckdOut').innerHTML = `<div class="callout ${cls}" style="margin:0;">
+    <b>CKD-EPI 2021: ${g21.toFixed(1)} мл/мин/1,73 м²</b> (2009: ${g09.toFixed(1)}) → <b>${st}</b> · Альбуминурия: <b>${aStr}</b><br>${act}
+  </div>`;
+}
+document.getElementById('ckdBtn').onclick = runCkd;
+runCkd();
+saveDone();
+</script>
+</body>
+</html>
